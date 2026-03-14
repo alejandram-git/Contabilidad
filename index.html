@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzasPro - Dashboard Contable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div id="app-container">
+        
+        <!-- LOGIN SECTION -->
+        <section id="login-section" class="glass-panel centered-panel active">
+            <div class="panel-header">
+                <div class="logo-icon"><i class="ri-wallet-3-fill"></i></div>
+                <h2>Bienvenido a <span>FinanzasPro</span></h2>
+                <p>Ingresa tus credenciales para continuar</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="login-username" placeholder="Usuario" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <i class="ri-lock-line"></i>
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                </div>
+                <div id="login-error" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary">Iniciar Sesión <i class="ri-arrow-right-line"></i></button>
+            </form>
+            <p class="auth-toggle" style="margin-top: 20px; font-weight: 500;">¿No tienes cuenta? <a href="#" id="go-to-register" style="color: var(--primary); text-decoration: none; font-weight: 700;">Regístrate</a></p>
+        </section>
+
+        <!-- REGISTER SECTION -->
+        <section id="register-section" class="glass-panel centered-panel">
+            <div class="panel-header">
+                <div class="logo-icon"><i class="ri-user-add-fill"></i></div>
+                <h2>Crea tu <span>Cuenta</span></h2>
+                <p>Comienza a gestionar tus finanzas</p>
+            </div>
+            <form id="register-form">
+                <div class="input-group">
+                    <i class="ri-user-line"></i>
+                    <input type="text" id="reg-username" placeholder="Nuevo Usuario" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <i class="ri-lock-password-line"></i>
+                    <input type="password" id="reg-password" placeholder="Contraseña" required>
+                </div>
+                <div class="input-group">
+                    <i class="ri-lock-password-line"></i>
+                    <input type="password" id="reg-confirm" placeholder="Confirmar Contraseña" required>
+                </div>
+                <div id="register-error" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary">Registrarse <i class="ri-check-line"></i></button>
+            </form>
+            <p class="auth-toggle" style="margin-top: 20px; font-weight: 500;">¿Ya tienes cuenta? <a href="#" id="go-to-login" style="color: var(--primary); text-decoration: none; font-weight: 700;">Inicia Sesión</a></p>
+        </section>
+
+        <!-- CHANGE PASSWORD SECTION -->
+        <section id="change-password-section" class="glass-panel centered-panel">
+            <div class="panel-header">
+                <div class="logo-icon"><i class="ri-shield-keyhole-fill"></i></div>
+                <h2>Actualizar <span>Contraseña</span></h2>
+                <p>Por seguridad, debes cambiar tu contraseña predeterminada.</p>
+            </div>
+            <form id="change-password-form">
+                <div class="input-group">
+                    <i class="ri-lock-password-line"></i>
+                    <input type="password" id="new-password" placeholder="Nueva Contraseña" required>
+                </div>
+                <div class="input-group">
+                    <i class="ri-lock-password-line"></i>
+                    <input type="password" id="confirm-password" placeholder="Confirmar Contraseña" required>
+                </div>
+                <div id="change-pwd-error" class="error-msg"></div>
+                <button type="submit" class="btn btn-primary">Guardar Contraseña <i class="ri-check-line"></i></button>
+            </form>
+        </section>
+
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

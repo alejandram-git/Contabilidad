@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanzasPro - Dashboard Contable</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div id="app-container">
+        
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard-section" class="dashboard-layout active">
+            <!-- Sidebar -->
+            <aside class="sidebar glass-panel">
+                <div class="sidebar-header">
+                    <div class="logo-icon small"><i class="ri-wallet-3-fill"></i></div>
+                    <h3>Finanzas<span>Pro</span></h3>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-view="view-resumen"><i class="ri-dashboard-line"></i> Resumen</a>
+                    <a href="#" class="nav-item" data-view="view-reportes"><i class="ri-pie-chart-line"></i> Reportes</a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="avatar"><i class="ri-user-smile-line"></i></div>
+                        <div class="user-details">
+                            <span id="display-username">Admin</span>
+                            <small>En línea</small>
+                        </div>
+                    </div>
+                    <button id="logout-btn" class="btn-icon" title="Cerrar Sesión"><i class="ri-logout-box-r-line"></i></button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <header class="top-header">
+                    <h2 id="view-title">Panel de Control</h2>
+                    <div class="date-display" id="current-date"></div>
+                </header>
+
+                <!-- VISTA RESUMEN -->
+                <div id="view-resumen" class="view-section active" style="display: flex; flex-direction: column; gap: 25px; flex-grow: 1;">
+                    <div class="summary-cards">
+                        <div class="card glass-panel balance-card">
+                            <div class="card-icon"><i class="ri-bank-card-line"></i></div>
+                            <div class="card-info">
+                                <p>Balance Total</p>
+                                <h3 id="total-balance">$0.00</h3>
+                            </div>
+                        </div>
+                        <div class="card glass-panel income-card">
+                            <div class="card-icon"><i class="ri-arrow-right-up-line"></i></div>
+                            <div class="card-info">
+                                <p>Ingresos</p>
+                                <h3 id="total-income">$0.00</h3>
+                            </div>
+                        </div>
+                        <div class="card glass-panel expense-card">
+                            <div class="card-icon"><i class="ri-arrow-right-down-line"></i></div>
+                            <div class="card-info">
+                                <p>Egresos</p>
+                                <h3 id="total-expense">$0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Add Transaction Form -->
+                        <div class="glass-panel form-panel">
+                            <div class="panel-title">
+                                <h3><i class="ri-add-circle-line"></i> Nueva Transacción</h3>
+                            </div>
+                            <form id="transaction-form">
+                                <div class="input-group">
+                                    <label>Tipo de movimiento</label>
+                                    <div class="radio-group">
+                                        <label class="radio-btn income-radio">
+                                            <input type="radio" name="type" value="income" checked>
+                                            <span>Ingreso</span>
+                                        </label>
+                                        <label class="radio-btn expense-radio">
+                                            <input type="radio" name="type" value="expense">
+                                            <span>Egreso</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="input-group" style="margin-top: -10px;">
+                                    <label>Método de Pago</label>
+                                    <div class="radio-group">
+                                        <label class="radio-btn primary-radio" style="flex: 1;">
+                                            <input type="radio" name="payment_method" value="efectivo" checked>
+                                            <span style="border-radius: 8px; font-size: 0.9rem; padding: 8px;"><i class="ri-money-dollar-circle-line"></i> Efectivo</span>
+                                        </label>
+                                        <label class="radio-btn primary-radio" style="flex: 1;">
+                                            <input type="radio" name="payment_method" value="tarjeta">
+                                            <span style="border-radius: 8px; font-size: 0.9rem; padding: 8px;"><i class="ri-bank-card-line"></i> Tarjeta</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <label for="desc">Descripción</label>
+                                    <input type="text" id="desc" placeholder="Ej. Salario, Compra super..." required>
+                                </div>
+                                <div class="input-group">
+                                    <label for="amount">Monto ($)</label>
+                                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Registrar Transacción</button>
+                            </form>
+                        </div>
+
+                        <!-- Transaction History -->
+                        <div class="glass-panel list-panel">
+                            <div class="panel-title d-flex-between">
+                                <h3><i class="ri-history-line"></i> Historial Reciente</h3>
+                                <button id="clear-history-btn" class="btn-text error-text">Limpiar todo</button>
+                            </div>
+                            <div class="transactions-container" id="transactions-list">
+                                <!-- Transactions will be injected here via JS -->
+                                <div class="empty-state">
+                                    <i class="ri-inbox-archive-line"></i>
+                                    <p>No hay transacciones aún</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA REPORTES -->
+                <div id="view-reportes" class="view-section" style="display: none; flex-direction: column; gap: 25px; flex-grow: 1;">
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 25px;">
+                        <!-- Gráfico de Dona -->
+                        <div class="glass-panel list-panel" style="display: flex; flex-direction: column; align-items: center;">
+                            <div class="panel-title w-100">
+                                <h3><i class="ri-pie-chart-2-line"></i> Balance de Flujo</h3>
+                            </div>
+                            <div style="width: 100%; max-width: 300px; aspect-ratio: 1; position: relative;">
+                                <canvas id="flowChart"></canvas>
+                            </div>
+                            <div id="chart-empty-state-doughnut" class="empty-state" style="display: none; padding: 40px 0;">
+                                <i class="ri-pie-chart-line"></i>
+                                <p>Sin datos</p>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico de Lineas -->
+                        <div class="glass-panel list-panel">
+                            <div class="panel-title">
+                                <h3><i class="ri-line-chart-line"></i> Tendencia de Transacciones</h3>
+                            </div>
+                            <div style="width: 100%; height: 300px; position: relative;" id="trendChartContainer">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                            <div id="chart-empty-state-line" class="empty-state" style="display: none; padding: 40px 0;">
+                                <i class="ri-line-chart-line"></i>
+                                <p>Necesitas más movimientos para calcular tendencias</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </section>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
