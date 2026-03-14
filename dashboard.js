@@ -142,8 +142,18 @@ document.addEventListener('DOMContentLoaded', () => {
             // Method badge
             let methodBadge = '';
             if (t.method) {
-                const methodIcon = t.method === 'efectivo' ? 'ri-money-dollar-circle-line' : 'ri-bank-card-line';
-                methodBadge = `<span style="font-size: 0.75rem; background: rgba(0,0,0,0.05); padding: 2px 6px; border-radius: 4px; margin-left: 5px;"><i class="${methodIcon}"></i> ${t.method === 'efectivo' ? 'Efectivo' : 'Tarjeta'}</span>`;
+                let methodIcon = 'ri-money-dollar-circle-line';
+                let methodName = 'Efectivo';
+                
+                if (t.method === 'tarjeta') {
+                    methodIcon = 'ri-bank-card-line';
+                    methodName = 'Tarjeta';
+                } else if (t.method === 'transferencia') {
+                    methodIcon = 'ri-arrow-left-right-line';
+                    methodName = 'Transf.';
+                }
+                
+                methodBadge = `<span style="font-size: 0.75rem; background: rgba(0,0,0,0.05); padding: 2px 6px; border-radius: 4px; margin-left: 5px;"><i class="${methodIcon}"></i> ${methodName}</span>`;
             }
             
             const div = document.createElement('div');

@@ -117,7 +117,7 @@ body {
 
 #app-container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1450px;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -196,6 +196,7 @@ h2 {
 }
 h2 span {
     background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -329,6 +330,12 @@ form {
     background: rgba(238, 82, 83, 0.1);
     border-color: var(--danger);
     color: var(--danger);
+}
+
+.primary-radio input:checked + span {
+    background: rgba(255, 51, 102, 0.1); /* Primary color light */
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 /* Buttons */
@@ -601,15 +608,16 @@ form {
 .summary-cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 20px;
 }
 
 .card {
-    padding: 30px;
+    padding: 20px;
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
     transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-width: 0; /* Important for flex/grid children overflow */
 }
 
 .card:hover {
@@ -618,13 +626,14 @@ form {
 }
 
 .card-icon {
-    width: 70px;
-    height: 70px;
-    border-radius: 20px;
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    border-radius: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 2.5rem;
+    font-size: 2rem;
     box-shadow: 0 8px 15px rgba(0,0,0,0.1);
 }
 
@@ -643,19 +652,29 @@ form {
     color: white;
 }
 
+.card-info {
+    min-width: 0;
+    overflow: hidden;
+    flex-grow: 1; /* Allow to take available space */
+}
+
 .card-info p {
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 600;
     margin-bottom: 5px;
     text-transform: uppercase;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .card-info h3 {
-    font-size: 2.2rem;
+    font-size: clamp(1.2rem, 2vw, 1.8rem); /* Adaptive text size */
     font-weight: 800;
     color: var(--text-main);
+    word-break: break-all; /* Better to break long amounts than show ellipsis */
+    width: 100%;
+    line-height: 1.1;
 }
 .balance-card h3 { color: var(--secondary); }
 .income-card h3 { color: var(--success); }

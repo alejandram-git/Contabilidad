@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => toast.classList.remove('show'), 3000);
     };
 
-    // --- Auto Login Check ---
+    // --- Auto Login Check & "Remember Username" ---
     if (localStorage.getItem('isLoggedIn') === 'true') {
         const storedUserHTML = localStorage.getItem('contabilidadUser');
         if (storedUserHTML) {
@@ -54,6 +54,12 @@ document.addEventListener('DOMContentLoaded', () => {
             } else {
                 window.location.href = 'dashboard.html';
             }
+        }
+    } else {
+        // If not logged in, but we remembered the last user, fill the input
+        const rememberedUser = localStorage.getItem('lastUsername');
+        if (rememberedUser) {
+            document.getElementById('login-username').value = rememberedUser;
         }
     }
 
@@ -85,6 +91,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 loginError.innerText = '';
                 localStorage.setItem('isLoggedIn', 'true');
                 localStorage.setItem('contabilidadUser', JSON.stringify(existingUser));
+                // Remember username for next time
+                localStorage.setItem('lastUsername', existingUser.username);
 
                 if (existingUser.isDefault) {
                     showSection(changePwdSection);
